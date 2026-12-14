@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,600
+Look at the sea.
+
+2
+00:00:02,600 --> 00:00:03,600
+Can you find the two buoys?
+
+3
+00:00:03,600 --> 00:00:05,500
+Follow the white sail.
+
+4
+00:00:05,500 --> 00:00:06,500
+It slips between the buoys.
+
+5
+00:00:06,500 --> 00:00:09,000
+Now watch the wake.

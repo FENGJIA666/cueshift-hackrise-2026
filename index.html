@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CueShift · Caption timing</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="./index.html"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><rect x="0" y="2" width="34" height="26" rx="5" fill="#214cb5"/><path stroke="#fff" stroke-width="3.5" d="M5 11h8m3 0h13M5 19h14m3 0h7"/></svg>CueShift</a>
+<div class="nav"><button id="about">Guide</button><a href="pitch.pdf">Slides ↗</a><a href="demo.mp4">Demo ↗</a></div>
+</div></header>
+<main class="wrap">
+<div class="title"><div><h1>Caption timing</h1><div id="source"></div></div>
+<div class="tools"><button id="reset">↺ Reset</button><button id="open">Open SRT</button><input hidden type=file id="file" accept=".srt"><button id="download" class="primary">Export SRT ↓</button></div></div>
+<div role="alert" id="message"></div>
+<div class="grid">
+<section class="left">
+<div class="player">
+<div id="stage"><canvas id="art" width="1344" height="690" aria-label="A white sailboat crosses a bay between yellow buoys"></canvas><div id="subtitle"></div></div>
+<div class="controls"><button id="play" aria-label="Play" title="Play">▶</button><span id="position"></span><input id="scrub" type="range" min="0" step="1" aria-label="Seek the clip"><span id="end"></span></div>
+</div>
+<div class="panel timings">
+<div class="row"><h2>Timing map</h2><span class="key">Above target</span></div>
+<div id="bands"></div><div id="legend"></div>
+</div>
+</section>
+<section class="right panel">
+<div class="row"><h2>Reading pace</h2><span class="speed" id="verdict"></span></div>
+<div class="settings"><label>Target · chars/s<select id="rate" aria-label="Target characters per second"></select></label><label>Max shift per cut<select id="window" aria-label="Maximum shift per cut"><option value="0">No shift</option><option value="300">± 300 ms</option><option value="600">± 600 ms</option><option value="1000" selected>± 1 sec</option></select></label></div>
+<div class="compare" id="modes" aria-label="Preview and export timing"></div>
+<div role="status" id="outcome"></div>
+<div class="labels"><span>Jump to caption</span><span>chars/s</span><span>End cut</span></div>
+<div id="list"></div>
+<div id="explain">Lock an end cut to keep its original time. Gaps and outer edges stay fixed.</div>
+</section></div>
+<footer><span>Works locally · Check timing against speech before publishing.</span><a href="bay.srt" download>Download sample SRT ↓</a></footer>
+</main>
+<dialog id="info"><form method="dialog"><button>Close</button></form>
+<h2>Give a caption more time</h2>
+<p>Try <b>Original</b>, <b>One pass</b> and <b>Adjusted</b>. Each choice updates playback, the cue list and the exported SRT. Click a cue to jump to it. In the sample, switch to Adjusted and lock the first end cut to see why one cue stays over the target.</p>
+<h3>How the timing works</h3>
+<p>Characters include spaces and punctuation. A line break counts as one space. The app uses grapheme clusters, so a joined emoji counts once. A cue needs its count divided by the chosen rate, rounded up to whole milliseconds. Its shortfall is any extra time it needs. The rate is your own editing target. It cannot measure comprehension.</p>
+<p>One pass works left to right. It extends a rushed cue into the next one if possible. Adjusted considers the whole clip with dynamic programming. It minimizes total shortfall, then the number of rushed cues, then total movement. Each shared cut can move in steps of 100 ms from its original time. The first and last edges, gaps and locked cuts never move.</p>
+<h3>Your file stays here</h3>
+<p>Open a plain UTF-8 SRT of up to 128 KiB and 200 non-overlapping cues. Start numbering at 1. Use two-digit hours, comma milliseconds, and one blank line between cues. Each cue can have one or two lines of up to 48 characters. Use plain text without markup, angle brackets or control characters.</p>
+<p>Imported captions play on a silent background. Only timing is edited. Preview changes against your media in your video editor. Reset restores the sample. Refreshing clears this tab.</p></dialog>
+<script src="engine.js"></script><script src="bay.js"></script><script src="app.js"></script></body></html>
